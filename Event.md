@@ -30,6 +30,11 @@ interface EventDescription<NameType extends EventName, DataType> {
      * @default false
      */
     cancelable?: boolean;
+    /**
+     * The time stamp when the event is created.
+     * @default Event.getTime()
+     */
+    timeStamp?: number;
 }
 
 /**
@@ -52,7 +57,7 @@ class Event<NameType extends EventName = EventName, DataType = unknown> {
      * The time stamp generator.
      * @default Date.now
      */
-    static timeGetter: () => number;
+    static getTime: () => number;
 
     /**
      * The constructor of event objects.
@@ -66,6 +71,7 @@ class Event<NameType extends EventName = EventName, DataType = unknown> {
 
     /**
      * The time stamp when the event is created.
+     * @default Event.getTime()
      */
     readonly timeStamp: number;
 
