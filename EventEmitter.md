@@ -1,7 +1,12 @@
 # EventEmitter
 
 ```ts
-type EventMap = Record<string, Event>;
+/**
+ * Type of event maps.
+ */
+interface EventMap {
+    [eventName: string]: Event;
+}
 
 /**
  * Type of event listeners.
