@@ -1,10 +1,7 @@
 # EventEmitter
 
 ```ts
-/**
- * Select the event with specific name.
- */
-type SelectEvent<Events, Name extends EventName> = Extract<Events, Event<Name, any>>;
+type EventMap = Record<string, Event>;
 
 /**
  * Type of event listeners.
@@ -25,43 +22,43 @@ interface ListenerRecord<EventType extends Event> {
  * the target can listen on or emit.
  * (You can use type unions to specify `EventType`.)
  */
-class EventEmitter<EventType extends Event = Event> {
+class EventEmitter<Events extends EventMap = EventMap> {
 
     /**
      * eventName -> listenerRecords[]
      */
-    readonly listenerMap: Map<EventType['name'], ListenerRecord<EventType>[]>;
+    readonly listenerMap: Map<keyof Events, ListenerRecord<Events[keyof Events]>[]>;
 
     /**
      * Returns `true` if some listeners are triggered;
      * Returns `false` if there are no listeners.
      */
-    emit(event: EventType): boolean;
+    emit(event: Events[keyof Events]): boolean;
 
     /**
      * Add a listener that listens on specific event.
      */
-    addListener<K extends EventType['name']>(eventName: K, listener: EventListener<SelectEvent<EventType, K>>, once?: boolean): this;
+    addListener<K extends keyof Events>(eventName: K, listener: EventListener<Events[K]>, once?: boolean): this;
 
     /**
      * Shortcut for `addListener`. (bound)
      */
-    on: <K extends EventType["name"]>(eventName: K, listener: EventListener<Extract<EventType, Event<K, any>>>, once?: boolean) => this;
+    on: <K extends keyof Events>(eventName: K, listener: EventListener<Events[K]>, once?: boolean) => this;
 
     /**
      * addListener(eventName, listener, true)
      */
-    once<K extends EventType['name']>(eventName: K, listener: EventListener<SelectEvent<EventType, K>>): this;
+    once<K extends keyof Events>(eventName: K, listener: EventListener<Events[K]>): this;
 
     /**
      * Remove a listener by passing the same arguments
      * that you passed to `addListener`.
      */
-    removeListener<K extends EventType['name']>(eventName: K, listener: EventListener<SelectEvent<EventType, K>>, once?: boolean): this;
+    removeListener<K extends keyof Events>(eventName: K, listener: EventListener<Events[K]>, once?: boolean): this;
 
     /**
      * Shortcut for `removeListener`. (bound)
      */
-    off: <K extends EventType["name"]>(eventName: K, listener: EventListener<Extract<EventType, Event<K, any>>>, once?: boolean) => this;
+    off: <K extends keyof Events>(eventName: K, listener: EventListener<Events[K]>, once?: boolean) => this;
 }
 ```
