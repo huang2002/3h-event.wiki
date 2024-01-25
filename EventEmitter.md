@@ -23,9 +23,8 @@ interface ListenerRecord<EventType extends Event> {
 
 /**
  * The class of event targets,
- * where `EventType` specifies what kind of events
- * the target can listen on or emit.
- * (You can use type unions to specify `EventType`.)
+ * where `Events` specifies what kind of events
+ * can be listened or emitted.
  */
 class EventEmitter<Events extends EventMap = EventMap> {
 
